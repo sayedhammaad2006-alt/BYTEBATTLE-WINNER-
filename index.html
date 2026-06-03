@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BYTEBATTLE 2026 WINNERS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+    color:white;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#00ffee22,transparent 25%),
+    radial-gradient(circle at bottom right,#ff00ff22,transparent 25%),
+    linear-gradient(to bottom,#01030a,#000);
+    z-index:-3;
+}
+
+/* GRID */
+
+.grid{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:
+    linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+    background-size:60px 60px;
+    transform:rotateX(75deg);
+    animation:gridMove 10s linear infinite;
+    z-index:-2;
+}
+
+@keyframes gridMove{
+
+    from{
+        transform:translateY(0) rotateX(75deg);
+    }
+
+    to{
+        transform:translateY(60px) rotateX(75deg);
+    }
+}
+
+/* MATRIX */
+
+.code-rain{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.code-rain span{
+    position:absolute;
+    top:-100px;
+    color:#00ff88;
+    opacity:0.25;
+    animation:rain linear infinite;
+}
+
+@keyframes rain{
+
+    to{
+        transform:translateY(120vh);
+    }
+}
+
+/* TOP ORGANIZER */
+
+.top-org{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    z-index:100;
+    animation:topGlow 3s infinite alternate;
+}
+
+.org1{
+    font-size:16px;
+    letter-spacing:5px;
+    color:#bbbbbb;
+    margin-bottom:6px;
+}
+
+.org2{
+    font-size:28px;
+    font-weight:900;
+    color:#00ffee;
+    text-shadow:
+    0 0 10px #00ffee,
+    0 0 20px #00ffee,
+    0 0 40px #00ffee;
+    margin-bottom:8px;
+}
+
+.org3{
+    font-size:18px;
+    color:white;
+    letter-spacing:2px;
+    text-shadow:0 0 10px rgba(255,255,255,0.5);
+}
+
+@keyframes topGlow{
+
+    from{
+        opacity:.8;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* CONTAINER */
+
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:140px 20px 20px;
+}
+
+/* TITLE */
+
+.main-title{
+    font-size:70px;
+    color:#00ffee;
+    text-shadow:
+    0 0 10px #00ffee,
+    0 0 25px #00ffee;
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:4px solid #00ffee;
+    width:0;
+    animation:
+    typing 3s steps(30,end) forwards,
+    blink .8s infinite;
+}
+
+@keyframes typing{
+
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+}
+
+@keyframes blink{
+
+    50%{
+        border-color:transparent;
+    }
+}
+
+.sub{
+    margin-top:18px;
+    font-size:22px;
+    color:#cccccc;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:3.2s;
+}
+
+@keyframes fadeIn{
+
+    to{
+        opacity:1;
+    }
+}
+
+/* WINNER CARD */
+
+.winner-box{
+
+    width:90%;
+    max-width:950px;
+    margin-top:45px;
+    padding:35px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.04);
+
+    backdrop-filter:blur(12px);
+
+    border:2px solid rgba(0,255,255,0.25);
+
+    box-shadow:
+    0 0 25px rgba(0,255,255,0.25);
+
+    display:none;
+
+    animation:popup 1s ease;
+}
+
+@keyframes popup{
+
+    from{
+        opacity:0;
+        transform:scale(.6) translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.rank{
+
+    font-size:32px;
+    color:#00ffee;
+    margin-bottom:15px;
+}
+
+.name{
+
+    font-size:52px;
+    font-weight:900;
+    margin-bottom:18px;
+
+    text-shadow:
+    0 0 12px rgba(255,255,255,0.5);
+}
+
+.team{
+
+    font-size:28px;
+    color:#ff00ff;
+    margin-bottom:12px;
+}
+
+.title{
+
+    font-size:24px;
+    color:#ffd700;
+    margin-bottom:18px;
+}
+
+.college{
+
+    font-size:18px;
+    color:#dddddd;
+}
+
+/* FINAL MESSAGE */
+
+.final-message{
+
+    position:absolute;
+
+    bottom:40px;
+
+    font-size:28px;
+
+    color:#00ffee;
+
+    opacity:0;
+
+    text-shadow:
+    0 0 10px #00ffee,
+    0 0 25px #00ffee;
+
+    transition:1.5s;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .main-title{
+        font-size:42px;
+    }
+
+    .sub{
+        font-size:16px;
+    }
+
+    .name{
+        font-size:30px;
+    }
+
+    .team{
+        font-size:20px;
+    }
+
+    .title{
+        font-size:18px;
+    }
+
+    .org2{
+        font-size:20px;
+    }
+
+    .org3{
+        font-size:13px;
+    }
+
+    .winner-box{
+        padding:25px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TECH MUSIC -->
+
+<audio autoplay>
+
+<source src="https://cdn.pixabay.com/download/audio/2023/03/16/audio_84db1f3171.mp3?filename=digital-countdown-143672.mp3" type="audio/mp3">
+
+</audio>
+
+<!-- GRID -->
+
+<div class="grid"></div>
+
+<!-- MATRIX EFFECT -->
+
+<div class="code-rain" id="rain"></div>
+
+<!-- TOP -->
+
+<div class="top-org">
+    <div class="org2">
+        DEPARTMENT OF COMPUTER ENGINEERING
+    </div>
+
+    <div class="org3">
+        ANJUMAN-I-ISLAM'S KALSEKAR TECHNICAL CAMPUS
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <div class="main-title">
+        BYTEBATTLE 2026
+    </div>
+
+    <div class="sub">
+        WE ARE ANNOUNCING THE TOP 3 WINNERS...
+    </div>
+
+    <!-- THIRD -->
+
+    <div class="winner-box" id="third">
+
+        <div class="rank">
+            🥉 THIRD WINNER
+        </div>
+
+        <div class="name">
+            MOHAMMED TAHA FAROOQUI
+        </div>
+
+        <div class="team">
+            TEAM : GAME OF CODES
+        </div>
+
+        <div class="title">
+            MEGABYTE CHAMPION
+        </div>
+
+        <div class="college">
+            XAVIER INSTITUTE OF ENGINEERING
+        </div>
+
+    </div>
+
+    <!-- SECOND -->
+
+    <div class="winner-box" id="second">
+
+        <div class="rank">
+            🥈 SECOND WINNER
+        </div>
+
+        <div class="name">
+            KHAN SHADAB TABARAK
+        </div>
+
+        <div class="team">
+            TEAM : MATRIX
+        </div>
+
+        <div class="title">
+            GIGABYTE CHAMPION
+        </div>
+
+        <div class="college">
+            RAJIV GANDHI INSTITUTE OF TECHNOLOGY
+        </div>
+
+    </div>
+
+    <!-- FIRST -->
+
+    <div class="winner-box" id="first">
+
+        <div class="rank">
+            🥇 FIRST WINNER
+        </div>
+
+        <div class="name">
+            KHAN MOINUDDIN JAMAL AHMED
+        </div>
+
+        <div class="team">
+            TEAM : VCARE LABS
+        </div>
+
+        <div class="title">
+            TERABYTE CHAMPION
+        </div>
+
+        <div class="college">
+            M.H. SABOO SIDDIK COLLEGE OF ENGINEERING
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="final-message" id="finalText">
+
+    🚀 CONGRATULATIONS TO THE TOP 3 WINNERS 🚀
+
+</div>
+
+<script>
+
+/* MATRIX EFFECT */
+
+const rain = document.getElementById("rain");
+
+for(let i=0;i<120;i++){
+
+    let span = document.createElement("span");
+
+    span.innerHTML = Math.random() > 0.5 ? "1" : "0";
+
+    span.style.left = Math.random()*100 + "vw";
+
+    span.style.animationDuration =
+    (Math.random()*5+5) + "s";
+
+    span.style.fontSize =
+    (Math.random()*20+10) + "px";
+
+    span.style.animationDelay =
+    Math.random()*5 + "s";
+
+    rain.appendChild(span);
+}
+
+/* WINNERS */
+
+const third =
+document.getElementById("third");
+
+const second =
+document.getElementById("second");
+
+const first =
+document.getElementById("first");
+
+const finalText =
+document.getElementById("finalText");
+
+/* THIRD */
+
+setTimeout(()=>{
+
+    third.style.display="block";
+
+},5000);
+
+/* SECOND */
+
+setTimeout(()=>{
+
+    third.style.display="none";
+
+    second.style.display="block";
+
+},11000);
+
+/* FIRST */
+
+setTimeout(()=>{
+
+    second.style.display="none";
+
+    first.style.display="block";
+
+},17000);
+
+/* FINAL */
+
+setTimeout(()=>{
+
+    first.style.display="none";
+
+    finalText.style.opacity="1";
+
+},24000);
+
+</script>
+
+</body>
+</html>
